@@ -1,0 +1,59 @@
+{
+  "pair_id": "pair_2",
+  "domain": "Artificial intelligence; neural language models and compute-optimal scaling",
+  "paper_a": {
+    "title": "Scaling Laws for Neural Language Models",
+    "authors": [
+      "Jared Kaplan",
+      "Sam McCandlish",
+      "Tom Henighan",
+      "Tom B. Brown",
+      "Benjamin Chess",
+      "Rewon Child",
+      "Scott Gray",
+      "Alec Radford",
+      "Jeffrey Wu",
+      "Dario Amodei"
+    ],
+    "year": 2020,
+    "doi_or_url": "https://doi.org/10.48550/arXiv.2001.08361"
+  },
+  "paper_b": {
+    "title": "Training Compute-Optimal Large Language Models",
+    "authors": [
+      "Jordan Hoffmann",
+      "Sebastian Borgeaud",
+      "Arthur Mensch",
+      "Elena Buchatskaya",
+      "Trevor Cai",
+      "Eliza Rutherford",
+      "Diego de Las Casas",
+      "Lisa Anne Hendricks",
+      "Johannes Welbl",
+      "Aidan Clark",
+      "Tom Hennigan",
+      "Eric Noland",
+      "Katie Millican",
+      "George van den Driessche",
+      "Bogdan Damoc",
+      "Aurelia Guy",
+      "Simon Osindero",
+      "Karen Simonyan",
+      "Erich Elsen",
+      "Jack W. Rae",
+      "Oriol Vinyals",
+      "Laurent Sifre"
+    ],
+    "year": 2022,
+    "doi_or_url": "https://doi.org/10.48550/arXiv.2203.15556"
+  },
+  "conflicting_claim": "How a fixed training-compute budget should be allocated between language-model parameter count and training data. Kaplan et al. conclude that compute-efficient training favors very large, sample-efficient models trained on a relatively modest amount of data and stopped substantially before convergence, with data requirements growing slowly with compute. Hoffmann et al. later argue that models were undertrained and that, for compute-optimal training, model size and training-token count should scale approximately in equal proportions; their Chinchilla experiment supports training a smaller model on substantially more tokens at the same compute budget.",
+  "conflict_type": "contradictory_empirical_conclusions",
+  "evidence_a": [
+    "Kaplan et al. conclude that larger language models are more sample-efficient and that compute-optimal training therefore uses very large models trained on a relatively modest amount of data, stopping significantly before convergence."
+  ],
+  "evidence_b": [
+    "Hoffmann et al. report that, for the compute budget used to train Gopher, a model four times smaller and trained on four times more tokens is more compute-optimal; their 70-billion-parameter Chinchilla model trained on 1.4 trillion tokens outperforms Gopher."
+  ],
+  "explanation": "Both papers study the allocation of a fixed compute budget between model size and data. Kaplan et al.'s 2020 empirical scaling analysis suggests that larger models are sufficiently sample-efficient that compute-optimal training uses very large models and relatively less data, stopping before convergence. Hoffmann et al. revisit the compute-optimal frontier with a broader set of experiments and conclude that earlier large models were undertrained: model size and training tokens should increase together. Their Chinchilla comparison illustrates the practical consequence—a smaller model trained on more data can outperform a much larger model at comparable training compute. This is a genuine disagreement about the empirical compute-optimal scaling prescription, although it should be described as a later refinement based on different experiments and analysis rather than as a claim that the earlier paper never considered data."
+}

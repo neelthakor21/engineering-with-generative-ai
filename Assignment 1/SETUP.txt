@@ -1,0 +1,84 @@
+# Assignment 1 — Python experiment starter
+
+## 1. Folder setup
+
+Create this folder structure:
+
+```text
+assignment1_code/
+├── run_experiments.py
+├── prompts.py
+├── requirements.txt
+├── data/
+│   └── papers/
+│       ├── pair1_paper_a.pdf
+│       ├── pair1_paper_b.pdf
+│       ├── pair2_paper_a.pdf
+│       ├── pair2_paper_b.pdf
+│       ├── pair3_paper_a.pdf
+│       └── pair3_paper_b.pdf
+└── outputs/
+```
+
+Copy your six downloaded PDFs into `data/papers/` and rename them exactly as shown.
+
+Mapping:
+- Pair 1 A: Attention is not Explanation
+- Pair 1 B: Attention is not not Explanation
+- Pair 2 A: Scaling Laws for Neural Language Models
+- Pair 2 B: Training Compute-Optimal Large Language Models
+- Pair 3 A: TabNet: Attentive Interpretable Tabular Learning
+- Pair 3 B: Tabular Data: Deep Learning is Not All You Need
+
+## 2. Install dependencies
+
+In PowerShell, from this project folder:
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+If PowerShell blocks activation, run this once in that terminal:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+```
+
+## 3. Check Ollama
+
+Make sure Ollama is running, then:
+
+```powershell
+ollama list
+ollama run qwen3:4b
+```
+
+Exit the interactive model with `/bye`. Ollama should remain running in the background.
+
+## 4. Run all six experiments
+
+```powershell
+python run_experiments.py
+```
+
+The script extracts text from each PDF and calls the local Ollama API. It runs both strategies on each pair and writes six JSON files into `outputs/`.
+
+## 5. Experimental controls
+
+- Model: `qwen3:4b`
+- Temperature: `0.0`
+- Context setting: `32768`
+- Same extracted Paper A and Paper B text is reused for both strategies within each pair.
+- The two strategies differ in prompt structure, not in paper input.
+- Model outputs are saved separately and should not be manually edited.
+
+## 6. Important checks and limitations
+
+- The script extracts text from searchable PDFs. Scanned PDFs require OCR first.
+- It truncates each extracted paper at 30,000 characters for a fixed input limit. Check the printed character counts and inspect the extracted content if you suspect relevant results occur after the cutoff.
+- The model may produce an inaccurate or incomplete interpretation. The gold labels are the reference; outputs must be evaluated, not assumed correct.
+- The script records Ollama token counts and duration when the local API returns them.
+- No cloud API or paid service is used. Inference runs locally through Ollama.

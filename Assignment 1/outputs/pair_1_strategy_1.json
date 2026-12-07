@@ -1,0 +1,29 @@
+{
+  "pair_id": "pair_1",
+  "strategy": "strategy_1",
+  "model": "qwen3:4b",
+  "temperature": 0.0,
+  "num_ctx": 32768,
+  "input_truncation_chars_per_paper": 30000,
+  "paper_a_file": "pair1_paper_a.pdf",
+  "paper_b_file": "pair1_paper_b.pdf",
+  "input_characters": {
+    "paper_a": 30042,
+    "paper_b": 30042
+  },
+  "result": {
+    "conflicting_claim": "Attention mechanisms do not provide meaningful explanations for model predictions",
+    "conflict_type": "contradictory_empirical_conclusions",
+    "explanation": "Paper A challenges Paper B's claim that 'Attention is not explanation' by arguing that Paper B's experimental design has key assumptions that leave too much freedom, and that adversarial attention distributions they find are not as effective as claimed. Paper B claims attention weights are uncorrelated with feature importance measures and can be easily manipulated to produce equivalent predictions without changing outputs. Paper A shows that for some datasets, uniform attention weights perform comparably to learned attention weights, and adversarial distributions they find do not perform well in diagnostic tests, indicating attention can still be useful for explanation."
+  },
+  "validation": {
+    "valid_json": true,
+    "required_fields_present": true,
+    "conflict_type_in_allowed_set": true
+  },
+  "ollama_metrics": {
+    "total_duration_ns": 34184908900,
+    "prompt_eval_count": 17369,
+    "eval_count": 157
+  }
+}

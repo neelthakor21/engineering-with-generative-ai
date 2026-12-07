@@ -1,0 +1,31 @@
+{
+  "pair_id": "pair_1",
+  "domain": "Natural language processing; explainability and attention mechanisms",
+  "paper_a": {
+    "title": "Attention is not Explanation",
+    "authors": [
+      "Sarthak Jain",
+      "Byron C. Wallace"
+    ],
+    "year": 2019,
+    "doi_or_url": "https://doi.org/10.18653/v1/N19-1357"
+  },
+  "paper_b": {
+    "title": "Attention is not not Explanation",
+    "authors": [
+      "Sarah Wiegreffe",
+      "Yuval Pinter"
+    ],
+    "year": 2019,
+    "doi_or_url": "https://doi.org/10.18653/v1/D19-1002"
+  },
+  "conflicting_claim": "Whether learned attention distributions in recurrent NLP models should be regarded as faithful explanations of model predictions. Jain and Wallace argue that standard attention weights often fail key faithfulness tests: they may not align with other feature-importance measures, and substantially different attention distributions can yield equivalent predictions. Wiegreffe and Pinter argue that these findings do not establish that attention is not explanation, because the adversarial tests and definition of explanation require stronger controls; their alternative tests find evidence that trained attention distributions can encode useful token-level information.",
+  "conflict_type": "methodological_disagreement",
+  "evidence_a": [
+    "Jain and Wallace report that learned attention weights are frequently uncorrelated with gradient-based feature-importance measures, and that substantially different attention distributions can nevertheless yield equivalent predictions."
+  ],
+  "evidence_b": [
+    "Wiegreffe and Pinter report that alternative attention distributions found through their adversarial training methods perform poorly relative to traditional attention mechanisms in their diagnostic MLP, which they interpret as evidence that trained attention mechanisms learn meaningful relationships between input tokens and predictions."
+  ],
+  "explanation": "The papers address the same question but reach different conclusions because they operationalize and test explanatory faithfulness differently. Jain and Wallace emphasize agreement with feature-importance measures and the existence of alternative attention distributions that preserve predictions. Wiegreffe and Pinter argue that the earlier adversarial setup allows too much freedom and that non-uniqueness alone does not invalidate an explanation. They add controls for baseline performance, seed-induced variation, diagnostic usefulness, and model-consistent adversarial training. The disagreement is therefore primarily methodological and conceptual; the second paper qualifies and challenges the inference drawn by the first rather than proving that attention is always a valid explanation."
+}

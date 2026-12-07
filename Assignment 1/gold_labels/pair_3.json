@@ -1,0 +1,35 @@
+{
+  "pair_id": "pair_3",
+  "domain": "Cybersecurity / usable security / password authentication",
+  "paper_a": {
+    "title": "Stronger Password Authentication Using Browser Extensions",
+    "authors": [
+      "Blake Ross",
+      "Collin Jackson",
+      "Nick Miyake",
+      "Dan Boneh",
+      "John C. Mitchell"
+    ],
+    "year": 2005,
+    "doi_or_url": "https://www.usenix.org/legacy/event/sec05/tech/ross.html"
+  },
+  "paper_b": {
+    "title": "A Usability Study and Critique of Two Password Managers",
+    "authors": [
+      "Sonia Chiasson",
+      "P. C. van Oorschot",
+      "Robert Biddle"
+    ],
+    "year": 2006,
+    "doi_or_url": "https://www.usenix.org/legacy/event/sec06/tech/chiasson.html"
+  },
+  "conflicting_claim": "Whether PwdHash, a browser extension intended to generate site-specific passwords transparently, is sufficiently usable for ordinary users to activate and use its protection reliably. Ross et al. report that users in their initial studies generally completed sign-up and login tasks without major difficulty and that the password-prefix mechanism protected passwords on a simulated phishing page. Chiasson et al.'s independent, larger usability study reports substantial usability failures with PwdHash, including users failing to activate protection or misunderstanding whether their passwords were protected.",
+  "conflict_type": "contradictory_empirical_conclusions",
+  "evidence_a": [
+    "Ross et al. report five professional user studies. They state that participants did not experience major difficulties signing up for accounts and logging in using the password prefix; when shown a fake eBay site, use of the prefix prevented the phishing page from reading their eBay passwords. They also note that the interface was so unobtrusive that many participants did not notice the extension's activity."
+  ],
+  "evidence_b": [
+    "Chiasson et al. report an independent usability study involving 26 users and state that their larger study directly contradicts the findings reported for PwdHash. Their abstract reports major usability problems, including users believing passwords were strengthened when they had failed to engage the protection mechanism; the authors identify resulting security exposures."
+  ],
+  "explanation": "The papers evaluate the usability of the same PwdHash browser extension, but reach different empirical conclusions. Ross et al. present initial studies suggesting that users could generally complete basic account-creation and login tasks and that the mechanism could protect against a simulated phishing page. Chiasson et al. conduct a larger independent study and find that users often misunderstand or fail to activate the protection, sometimes believing that an unprotected password is protected. The disagreement concerns observed usability and reliable use in practice, not whether the underlying password-hashing construction works cryptographically. The studies differ in size, task design, and evaluation method, so the results should be presented as conflicting empirical usability findings rather than proof that the cryptographic mechanism itself is insecure."
+}

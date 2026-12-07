@@ -1,0 +1,29 @@
+{
+  "pair_id": "pair_1",
+  "strategy": "strategy_2",
+  "model": "qwen3:4b",
+  "temperature": 0.0,
+  "num_ctx": 32768,
+  "input_truncation_chars_per_paper": 30000,
+  "paper_a_file": "pair1_paper_a.pdf",
+  "paper_b_file": "pair1_paper_b.pdf",
+  "input_characters": {
+    "paper_a": 30042,
+    "paper_b": 30042
+  },
+  "result": {
+    "conflicting_claim": "Attention is not explanation",
+    "conflict_type": "contradictory_empirical_conclusions",
+    "explanation": "Paper A challenges Jain and Wallace's claim that 'Attention is not explanation' by demonstrating that adversarial attention distributions (which are designed to be different but produce similar predictions) do not perform well in diagnostic tests. Paper B presents evidence that attention weights are often uncorrelated with feature importance measures and that alternative attention distributions can yield equivalent predictions, supporting the claim that attention is not explanation. The conflict arises because Paper A argues that the adversarial distributions found by Jain and Wallace are not sufficiently reliable or meaningful as explanations, while Paper B shows that such distributions can be found and are consistent with the claim. Both papers address the same question but with different methodological approaches and interpretations of what constitutes a valid explanation."
+  },
+  "validation": {
+    "valid_json": true,
+    "required_fields_present": true,
+    "conflict_type_in_allowed_set": true
+  },
+  "ollama_metrics": {
+    "total_duration_ns": 33209246900,
+    "prompt_eval_count": 17457,
+    "eval_count": 178
+  }
+}
